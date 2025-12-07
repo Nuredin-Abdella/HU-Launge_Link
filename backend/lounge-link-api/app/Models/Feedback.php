@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use App\Models\User;
+use App\Models\Lounge;
+
+class Feedback extends Model
+{
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'user_id',
+        'lounge_id',
+        'rating',
+        'comment',
+        'type',
+    ];
+
+    /**
+     * Get the user that owns the feedback.
+     */
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Get the lounge that the feedback is for.
+     */
+    public function lounge()
+    {
+        return $this->belongsTo(Lounge::class);
+    }
+}
