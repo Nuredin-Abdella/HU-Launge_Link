@@ -1,15 +1,8 @@
 {
     "version": 2,
     "name": "hu-loungelink-frontend",
-    "builds": [
-        {
-            "src": "frontend/lounge-link-frontend/package.json",
-            "use": "@vercel/static-build",
-            "config": {
-                "distDir": "build"
-            }
-        }
-    ],
+    "buildCommand": "npm install && npm run build",
+    "outputDirectory": "build",
     "routes": [
         {
             "src": "/static/(.*)",
@@ -19,7 +12,5 @@
             "src": "/(.*)",
             "dest": "/index.html"
         }
-    ],
-    "buildCommand": "cd frontend/lounge-link-frontend && npm install && npm run build",
-    "outputDirectory": "frontend/lounge-link-frontend/build"
+    ]
 }
